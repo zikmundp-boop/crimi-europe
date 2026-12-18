@@ -1,0 +1,12 @@
+{
+  "name": "crimi-europe",
+  "version": "1.0.0",
+  "description": "Mapa aktu\u00e1ln\u00edch krimin\u00e1ln\u00edch zpr\u00e1v podle kraj\u016f \u010cR",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
