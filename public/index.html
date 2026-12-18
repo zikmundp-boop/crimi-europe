@@ -105,4 +105,4 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n
 while(n=walker.nextNode()){let t=n.nodeValue;for(const [k,v] of Object.entries(map).sort((a,b)=>b[0].length-a[0].length))if(t.includes(k))t=t.replaceAll(k,v);n.nodeValue=t;}}
 document.querySelectorAll("#langBar button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(localStorage.getItem("crimiLang")||((navigator.language||"cs").startsWith("cs")?"cs":"en"));setInterval(()=>{const l=localStorage.getItem("crimiLang")||"cs";if(l==="en")setLang("en")},3000);})();
-</script></body></html>
+</script><script data-goatcounter="https://crimiworld.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
