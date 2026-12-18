@@ -57,7 +57,7 @@ Promise.all([fetch(GEO).then(r=>r.json()),load()]).then(([geo])=>{
   l.bindTooltip(()=>{const cc=codeFor(f);return cc?`${data.states[cc].name}: ${data.states[cc].count}`:(f.name||"");});}}).addTo(map);
  map.fitBounds(layer.getBounds(),{padding:[10,10]});render();});
 load();setInterval(load,60000);
-</script><!-- Crimi © Petr Zikmund. Original design and code. --><footer style="text-align:center;color:#9aa3b2;padding:18px;font-size:13px">© 2026 Petr Zikmund · Crimi World · Všechna práva vyhrazena</footer><div id="catFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"></div>
+</script><!-- Crimi © Petr Zikmund. Original design and code. --><footer style="text-align:center;color:#9aa3b2;padding:18px;font-size:13px">© 2026 Petr Zikmund & Kyoto · Crimi World · Všechna práva vyhrazena</footer><div id="catFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"></div>
 <script>
 (function(){
  const cats=[["Vše",null],["Vraždy",/vraž|zabit|mord|murder|killed|убий|tělo|leiche|body/i],
@@ -105,4 +105,5 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n
 while(n=walker.nextNode()){let t=n.nodeValue;for(const [k,v] of Object.entries(map).sort((a,b)=>b[0].length-a[0].length))if(t.includes(k))t=t.replaceAll(k,v);n.nodeValue=t;}}
 document.querySelectorAll("#langBar button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(localStorage.getItem("crimiLang")||((navigator.language||"cs").startsWith("cs")?"cs":"en"));setInterval(()=>{const l=localStorage.getItem("crimiLang")||"cs";if(l==="en")setLang("en")},3000);})();
-</script><script data-goatcounter="https://crimiworld.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+</script><script data-goatcounter="https://crimiworld.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif}h1{font-family:"Archivo Black",Inter,sans-serif;letter-spacing:-.5px}</style></body></html>
