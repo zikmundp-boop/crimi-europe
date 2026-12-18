@@ -90,4 +90,7 @@ if(l._cl)l._cl.setIcon(L.divIcon({className:"",html:'<div class="count-label">'+
 let cur=null;setInterval(()=>{const box=document.getElementById("catFilter");if(!box)return;
 [...box.children].forEach((b,i)=>{if(b._paint)return;b._paint=1;b.addEventListener("click",()=>{cur=cats[i];setTimeout(()=>paint(cur),50);});});
 if(cur)paint(cur);},1200);})();
-</script></body></html>
+</script><div id="localClock" style="color:#9aa3b2;font-size:14px;margin:6px 0"></div>
+<script>(function(){const el=document.getElementById("localClock");const h=document.querySelector("h1");if(h)h.after(el);
+function tick(){el.textContent=Tvůj místní čas: "+new Intl.DateTimeFormat("cs-CZ",{timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date());}
+tick();setInterval(tick,1000);})();</script></body></html>
