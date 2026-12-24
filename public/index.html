@@ -28,7 +28,7 @@ img,iframe{max-width:100%}
 @media(min-width:901px) and (max-width:1200px){
  #map{height:460px!important}
 }
-</style></head><body>
+</style><style id="crimi-filter-style">.crimi-filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.crimi-filter-bar button{background:#262c38;color:#fff;border:0;border-radius:999px;padding:6px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}.crimi-filter-bar button.on,.crimi-filter-bar button[aria-pressed="true"]{background:#c94f5d}</style></head><body>
 <header><span class="brand">CRIMI<b>.</b></span><a href="https://crimi-world.onrender.com">← Crimi World</a><nav><a class="" href="https://krimi-cz-2.onrender.com">Crimi CZ</a><a class="on" href="https://crimi-austria.onrender.com">Crimi Europe</a><a class="" href="https://crime-map-i742.onrender.com">Crimi USA</a><a class="" href="https://japan-krimi-izjf.onrender.com">Crimi Japan</a></nav><h1>Krimi zprávy z Evropy podle států</h1><span id="status">Načítám…</span></header>
 <div id="map"></div><aside id="side"></aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -57,7 +57,7 @@ Promise.all([fetch(GEO).then(r=>r.json()),load()]).then(([geo])=>{
   l.bindTooltip(()=>{const cc=codeFor(f);return cc?`${data.states[cc].name}: ${data.states[cc].count}`:(f.name||"");});}}).addTo(map);
  map.fitBounds(layer.getBounds(),{padding:[10,10]});render();});
 load();setInterval(load,60000);
-</script><!-- Crimi © Petr Zikmund. Original design and code. --><footer style="text-align:center;color:#9aa3b2;padding:18px;font-size:13px">© 2026 Petr Zikmund & Kyoto · Crimi World · Všechna práva vyhrazena</footer><div id="catFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"></div>
+</script><!-- Crimi © Petr Zikmund. Original design and code. --><footer style="text-align:center;color:#9aa3b2;padding:18px;font-size:13px">© 2026 Petr Zikmund & Kyoto · Crimi World · Všechna práva vyhrazena</footer><div id="catFilter" class="crimi-filter-bar"></div>
 <script>
 (function(){
  const cats=[["Vše",null],["Vraždy",/vraž|zabit|mord|murder|killed|убий|tělo|leiche|body/i],
@@ -68,8 +68,8 @@ load();setInterval(load,60000);
  ["Nehody",/nehod|havár|unfall|accident|crash|дтп|авар/i]];
  const box=document.getElementById("catFilter");
  cats.forEach(([name,re],i)=>{const b=document.createElement("button");b.textContent=name;
-  b.style.cssText="background:"+(i?"#262c38":"#c94f5d")+";color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer";
-  b.onclick=()=>{[...box.children].forEach(x=>x.style.background="#262c38");b.style.background="#c94f5d";
+  b.className=i?"":"on";
+  b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");
    document.querySelectorAll("#list li,#news li,.item,article").forEach(el=>{
      el.style.display=(!re||re.test(el.textContent))?"":"none";});};
   box.appendChild(b);});
@@ -92,7 +92,7 @@ let cur=null;setInterval(()=>{const box=document.getElementById("catFilter");if(
 if(cur)paint(cur);},1200);})();
 </script><div id="localClock" style="color:#9aa3b2;font-size:14px;margin:6px 0"></div>
 <script>(function(){const el=document.getElementById("localClock");const h=document.querySelector("h1");if(h)h.after(el);
-function tick(){el.textContent=Tvůj místní čas: "+new Intl.DateTimeFormat("cs-CZ",{timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date());}
+function tick(){el.textContent="Tvůj místní čas: "+new Intl.DateTimeFormat("cs-CZ",{timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date());}
 tick();setInterval(tick,1000);})();</script><div id="langBar" style="position:fixed;top:10px;right:12px;z-index:9999;display:flex;gap:6px">
 <button data-lang="cs" style="background:#c94f5d;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">CZ</button>
 <button data-lang="en" style="background:#262c38;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer">EN</button></div>
