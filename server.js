@@ -236,11 +236,13 @@ async function fetchRegion(code) {
     .filter((i) => !seen.has(normTitle(i.title)) && seen.add(normTitle(i.title)))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const strict = scored.filter((i) => i.score >= MIN_SCORE);
-  // Safety net so a country never sits at zero just because headlines use
-  // the bare capital name: score >= 3 still means a crime headline naming
-  // the capital, with entertainment / sport / politics / foreign-place
-  // stories already rejected by scoreItem (score -1).
-  return strict.length >= 2 ? strict : scored.filter((i) => i.score >= 3);
+  // Safety net (2026-12-29, live Europe was 2 stories total): Google matches
+  // the capital in the article body, so most real headlines never name the
+  // capital/country and score only 2. Score 2 still means a crime headline
+  // from this capital's query with entertainment / sport / politics /
+  // foreign-place stories already rejected by scoreItem (score -1), so
+  // Paris, Texas and films stay out while real local stories return.
+  return strict.length >= 2 ? strict : scored.filter((i) => i.score >= 2);
 }
 
 
@@ -261,7 +263,7 @@ async function refreshAll() {
       cache.states[code].error = err.message;
       console.error(`[${code}]`, err.message);
     }
-    await new Promise((r) => setTimeout(r, 700)); // šetrně k Googlu
+    await new Promise((r) => setTimeout(r, 1500)); // šetrně k Googlu
   }
   // Same story in several countries: keep it only where it scores highest.
   const best = new Map();
