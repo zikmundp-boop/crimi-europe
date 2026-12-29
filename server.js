@@ -215,11 +215,13 @@ function parseRss(xml) {
 
 
 async function fetchRegion(code) {
-  const meta = META[code];
   const capital = REGIONS[code].q;
-  const places = [meta.en, meta.dem, ...(meta.aliases || []), `${capital}, ${meta.en}`, capital]
-    .filter(Boolean).map((p) => `"${p}"`).join(' OR ');
-  const query = `${CRIME} (${places}) -netflix when:2d`;
+  // Keep the query in the simple shape Google News RSS reliably answers
+  // (crime words + capital). A multi-phrase OR query with quoted country /
+  // demonym / "capital, country" returned zero items for every country
+  // (2026-12-29). Relevance is enforced by scoreItem on the headline, not
+  // by the query.
+  const query = `${CRIME} (${capital}) when:2d`;
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en&gl=US&ceid=US:en`;
   const res = await fetch(url, {
     headers: { 'User-Agent': 'Mozilla/5.0 (crimi-europe)' },
@@ -228,12 +230,17 @@ async function fetchRegion(code) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const now = Date.now();
   const seen = new Set();
-  return parseRss(await res.text())
+  const scored = parseRss(await res.text())
     .filter((i) => now - new Date(i.publishedAt) < MAX_AGE_MS)
     .map((i) => ({ ...i, score: scoreItem(i.title, code) }))
-    .filter((i) => i.score >= MIN_SCORE)
     .filter((i) => !seen.has(normTitle(i.title)) && seen.add(normTitle(i.title)))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const strict = scored.filter((i) => i.score >= MIN_SCORE);
+  // Safety net so a country never sits at zero just because headlines use
+  // the bare capital name: score >= 3 still means a crime headline naming
+  // the capital, with entertainment / sport / politics / foreign-place
+  // stories already rejected by scoreItem (score -1).
+  return strict.length >= 2 ? strict : scored.filter((i) => i.score >= 3);
 }
 
 
